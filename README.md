@@ -1,27 +1,28 @@
 # Phishing Url Detector
 
-A machine learning based web application that detects phishing websites by analyzing URL features. The project focuses on identifying malicious URLs using a trained Random Forest Classifier and a simple Flask-based interface.
+This project is a simple machine learning-based system that identifies whether a given URL is safe or potentially a phishing link. The application uses Flask on the backend and a trained Random Forest model to make predictions based on several URL-level features.
 
 ---
 
-## Overview
+## Introduction
 
-This project helps users check whether a given URL is legitimate or phishing by extracting multiple URL-based features and passing them to a trained machine learning model.
-The web interface is clean, minimal, and designed for fast real-time predictions.
+Phishing attacks are one of the most common cyber threats. To experiment with detection techniques, I built this lightweight tool that analyses different components of a URL and classifies it as either legitimate or phishing.
 
----
-
-## Features
-
-* URL analysis using machine learning
-* Real-time phishing detection
-* Confidence score for predictions
-* Multiple URL feature extraction
-* Simple and user-friendly web interface
+The focus of the project is on extracting useful features from URLs, training a model on them, and providing a minimal web interface to test predictions.
 
 ---
 
-## Tech Stack
+## Key Features
+
+* Machine learning model for URL classification
+* Extraction of multiple URL-based features
+* Prediction with confidence score
+* Simple, fast, browser-based interface
+* Works locally without external dependencies or API calls
+
+---
+
+## Technologies Used
 
 * Python
 * Flask
@@ -30,7 +31,7 @@ The web interface is clean, minimal, and designed for fast real-time predictions
 
 ---
 
-## Installation
+## Setup Instructions
 
 Clone the repository:
 
@@ -39,7 +40,7 @@ git clone <repository-url>
 cd phishing-detector
 ```
 
-Create a virtual environment:
+Create and activate a virtual environment:
 
 Windows:
 
@@ -55,7 +56,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-Install dependencies:
+Install all required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -63,54 +64,51 @@ pip install -r requirements.txt
 
 ---
 
-## Usage
+## Running the Project
 
-Start the Flask application:
+Start the application:
 
 ```bash
 python app.py
 ```
 
-Open the following URL in your browser:
+Once the server starts, open the browser and visit:
 
 ```
 http://localhost:5000
 ```
 
-Enter any URL in the input field and click "Check URL" to analyze it.
+Enter a URL and submit it to see whether it is considered phishing or not.
 
 ---
 
-## How It Works
+## How the Detection Works
 
-The application extracts several features from the input URL, such as:
+The system analyses a given URL by converting it into a set of numeric features. Some examples include:
 
-* URL length
-* Use of HTTPS
-* Presence of IP addresses
-* Count of special characters
-* Subdomain information
-* Suspicious patterns
-* Domain-related features
+* Length of the URL
+* Presence of an IP address
+* Number of special symbols
+* Whether HTTPS is used
+* Depth and length of the domain/subdomains
+* Basic lexical patterns
 
-These features are then sent to a Random Forest Classifier which predicts whether the URL is legitimate or phishing.
-A confidence score is also generated to show how certain the model is.
+These features are passed into a Random Forest Classifier, which outputs the final prediction and a confidence score.
 
 ---
 
-## Model Training
+## Improving the Model
 
-The current model is trained on a small sample dataset.
-To improve accuracy, you can:
+The current version of the model was trained on a small dataset for demonstration. For better performance, the following can be improved:
 
-* Collect a larger dataset of phishing and legitimate URLs
-* Add more feature extraction rules
-* Tune the classifier hyperparameters
-* Retrain the model with cross-validation
+* Use a larger and more diverse URL dataset
+* Add domain reputation or WHOIS data
+* Implement more advanced feature engineering
+* Experiment with additional ML algorithms
 
 ---
 
-## Project Structure
+## Directory Layout
 
 ```
 phishing-detector/
@@ -118,8 +116,8 @@ phishing-detector/
 │── model.pkl
 │── feature_extraction.py
 │── requirements.txt
-│── static/
 │── templates/
+│── static/
 └── README.md
 ```
 
